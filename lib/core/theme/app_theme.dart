@@ -1,10 +1,8 @@
 import 'package:flutter/material.dart';
+import 'package:indicnode_task/core/theme/app_colors.dart';
+import 'package:indicnode_task/core/theme/app_spacing.dart';
+import 'package:indicnode_task/core/theme/app_typography.dart';
 
-import 'app_colors.dart';
-import 'app_spacing.dart';
-import 'app_typography.dart';
-
-/// Application theme builder supporting both light and dark modes.
 class AppTheme {
   const AppTheme._();
 

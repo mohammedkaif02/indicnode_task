@@ -1,16 +1,14 @@
 import 'package:flutter/material.dart';
-
-import '../../../core/services/service_module.dart';
-import '../../../core/theme/app_colors.dart';
-import 'data/mock_transportation_repository.dart';
-import 'models/ride_update.dart';
-import 'widgets/transportation_card.dart';
-import 'widgets/transportation_detail_sheet.dart';
+import 'package:indicnode_task/core/services/service_module.dart';
+import 'package:indicnode_task/core/theme/app_colors.dart';
+import 'package:indicnode_task/features/transportation/data/mock_transportation_repository.dart';
+import 'package:indicnode_task/features/transportation/models/ride_update.dart';
+import 'package:indicnode_task/features/transportation/widgets/transportation_card.dart';
+import 'package:indicnode_task/features/transportation/widgets/transportation_detail_sheet.dart';
 
 class TransportationModule extends DashboardServiceModule {
-  TransportationModule({
-    MockTransportationRepository? repository,
-  }) : _repository = repository ?? const MockTransportationRepository() {
+  TransportationModule({MockTransportationRepository? repository})
+    : _repository = repository ?? const MockTransportationRepository() {
     _ride = _repository.fetchCurrentRide();
   }
 
@@ -71,10 +69,7 @@ class TransportationModule extends DashboardServiceModule {
 
   @override
   Widget buildCard(BuildContext context) {
-    return TransportationCard(
-      ride: _ride,
-      onTap: () => openDetails(context),
-    );
+    return TransportationCard(ride: _ride, onTap: () => openDetails(context));
   }
 
   @override
@@ -82,10 +77,7 @@ class TransportationModule extends DashboardServiceModule {
     showModalBottomSheet<void>(
       context: context,
       isScrollControlled: true,
-      builder: (_) => TransportationDetailSheet(
-        ride: _ride,
-        onAdvanceStatus: advanceRideSimulation,
-      ),
+      builder: (_) => TransportationDetailSheet(module: this),
     );
   }
 }

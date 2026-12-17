@@ -1,6 +1,5 @@
 import 'package:flutter/material.dart';
 
-/// Typography scale designed for clear information hierarchy on mobile screens.
 class AppTypography {
   const AppTypography._();
 

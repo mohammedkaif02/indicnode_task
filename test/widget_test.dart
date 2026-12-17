@@ -159,4 +159,41 @@ void main() {
     expect(find.widgetWithText(FilterChip, 'Home'), findsOneWidget);
     expect(find.text('Smart Home Module Active'), findsOneWidget);
   });
+
+  testWidgets('Detail sheets update live in place on user interaction',
+      (WidgetTester tester) async {
+    tester.view.physicalSize = const Size(412, 915);
+    tester.view.devicePixelRatio = 1.0;
+    addTearDown(tester.view.reset);
+
+    await tester.pumpWidget(const UnifiedDashboardApp());
+    await tester.pump(const Duration(milliseconds: 100));
+
+    // Open Transportation detail sheet and simulate update
+    await tester.tap(find.text('Transportation'));
+    await tester.pump(const Duration(milliseconds: 400));
+    expect(find.text('3 min away'), findsWidgets);
+
+    await tester.ensureVisible(find.text('Simulate Update'));
+    await tester.pump(const Duration(milliseconds: 100));
+    await tester.tap(find.text('Simulate Update'));
+    await tester.pump(const Duration(milliseconds: 100));
+    expect(find.text('18 min left'), findsWidgets);
+
+    // Dismiss sheet
+    await tester.tapAt(const Offset(10, 10));
+    await tester.pump(const Duration(milliseconds: 300));
+
+    // Open Communication detail sheet and mark all read
+    await tester.ensureVisible(find.text('Communication'));
+    await tester.pump(const Duration(milliseconds: 100));
+    await tester.tap(find.text('Communication'));
+    await tester.pump(const Duration(milliseconds: 500));
+
+    await tester.ensureVisible(find.text('Mark all read'));
+    await tester.pump(const Duration(milliseconds: 100));
+    await tester.tap(find.text('Mark all read'));
+    await tester.pump(const Duration(milliseconds: 100));
+    expect(find.text('0 unread emails • 0 unread messages'), findsOneWidget);
+  });
 }

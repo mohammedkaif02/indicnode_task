@@ -1,16 +1,14 @@
 import 'package:flutter/material.dart';
-
-import '../../../core/services/service_module.dart';
-import '../../../core/theme/app_colors.dart';
-import 'data/mock_music_repository.dart';
-import 'models/music_playback.dart';
-import 'widgets/music_card.dart';
-import 'widgets/music_detail_sheet.dart';
+import 'package:indicnode_task/core/services/service_module.dart';
+import 'package:indicnode_task/core/theme/app_colors.dart';
+import 'package:indicnode_task/features/music/data/mock_music_repository.dart';
+import 'package:indicnode_task/features/music/models/music_playback.dart';
+import 'package:indicnode_task/features/music/widgets/music_card.dart';
+import 'package:indicnode_task/features/music/widgets/music_detail_sheet.dart';
 
 class MusicModule extends DashboardServiceModule {
-  MusicModule({
-    MockMusicRepository? repository,
-  }) : _repository = repository ?? const MockMusicRepository() {
+  MusicModule({MockMusicRepository? repository})
+    : _repository = repository ?? const MockMusicRepository() {
     _playback = _repository.fetchPlaybackState();
   }
 
@@ -60,7 +58,8 @@ class MusicModule extends DashboardServiceModule {
   }
 
   void previousTrack() {
-    final prevIndex = (_playback.currentIndex - 1 + _playback.queue.length) %
+    final prevIndex =
+        (_playback.currentIndex - 1 + _playback.queue.length) %
         _playback.queue.length;
     _playback = _playback.copyWith(
       currentIndex: prevIndex,
@@ -103,13 +102,7 @@ class MusicModule extends DashboardServiceModule {
     showModalBottomSheet<void>(
       context: context,
       isScrollControlled: true,
-      builder: (_) => MusicDetailSheet(
-        playback: _playback,
-        onTogglePlay: togglePlayPause,
-        onPrevious: previousTrack,
-        onNext: nextTrack,
-        onSelectTrack: selectTrack,
-      ),
+      builder: (_) => MusicDetailSheet(module: this),
     );
   }
 }

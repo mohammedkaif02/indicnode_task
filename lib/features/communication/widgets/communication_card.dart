@@ -1,10 +1,9 @@
 import 'package:flutter/material.dart';
-
-import '../../../core/theme/app_colors.dart';
-import '../../../core/theme/app_spacing.dart';
-import '../../../core/widgets/service_card.dart';
-import '../../../core/widgets/status_badge.dart';
-import '../models/communication_summary.dart';
+import 'package:indicnode_task/core/theme/app_colors.dart';
+import 'package:indicnode_task/core/theme/app_spacing.dart';
+import 'package:indicnode_task/core/widgets/service_card.dart';
+import 'package:indicnode_task/core/widgets/status_badge.dart';
+import 'package:indicnode_task/features/communication/models/communication_summary.dart';
 
 class CommunicationCard extends StatelessWidget {
   const CommunicationCard({
@@ -101,8 +100,9 @@ class _PreviewRow extends StatelessWidget {
                     child: Text(
                       item.sender,
                       style: theme.textTheme.titleSmall?.copyWith(
-                        fontWeight:
-                            item.isUnread ? FontWeight.w700 : FontWeight.w500,
+                        fontWeight: item.isUnread
+                            ? FontWeight.w700
+                            : FontWeight.w500,
                       ),
                       maxLines: 1,
                       overflow: TextOverflow.ellipsis,

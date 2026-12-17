@@ -1,13 +1,8 @@
 import 'dart:collection';
 
 import 'package:flutter/foundation.dart';
+import 'package:indicnode_task/core/services/service_module.dart';
 
-import 'service_module.dart';
-
-/// Central registry managing all active and available [DashboardServiceModule]s.
-///
-/// Handles visibility toggles, custom ordering, priority sorting, and
-/// category filtering so the dashboard remains decoupled from concrete services.
 class ServiceRegistry extends ChangeNotifier {
   ServiceRegistry({List<DashboardServiceModule>? initialModules}) {
     if (initialModules != null) {
@@ -30,8 +25,6 @@ class ServiceRegistry extends ChangeNotifier {
 
   bool isVisible(String moduleId) => !_hiddenModuleIds.contains(moduleId);
 
-  /// Returns visible modules ordered either by live priority first or by
-  /// user-defined order, filtered by [selectedFilterId] if set.
   List<DashboardServiceModule> get visibleModules {
     final filtered = _modules.where((m) {
       if (_hiddenModuleIds.contains(m.id)) return false;
@@ -45,11 +38,11 @@ class ServiceRegistry extends ChangeNotifier {
     return filtered;
   }
 
-  /// Modules that currently have time-sensitive or urgent updates.
-  List<DashboardServiceModule> get timeSensitiveModules => _modules
-      .where((m) => isVisible(m.id) && m.hasTimeSensitiveUpdate)
-      .toList()
-    ..sort((a, b) => a.priority.rank.compareTo(b.priority.rank));
+  List<DashboardServiceModule> get timeSensitiveModules =>
+      _modules
+          .where((m) => isVisible(m.id) && m.hasTimeSensitiveUpdate)
+          .toList()
+        ..sort((a, b) => a.priority.rank.compareTo(b.priority.rank));
 
   void register(DashboardServiceModule module) {
     if (_modules.any((m) => m.id == module.id)) return;

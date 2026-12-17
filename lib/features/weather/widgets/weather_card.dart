@@ -1,10 +1,10 @@
 import 'package:flutter/material.dart';
 
-import '../../../core/theme/app_colors.dart';
-import '../../../core/theme/app_spacing.dart';
-import '../../../core/widgets/service_card.dart';
-import '../../../core/widgets/status_badge.dart';
-import '../models/weather_info.dart';
+import 'package:indicnode_task/core/theme/app_colors.dart';
+import 'package:indicnode_task/core/theme/app_spacing.dart';
+import 'package:indicnode_task/core/widgets/service_card.dart';
+import 'package:indicnode_task/core/widgets/status_badge.dart';
+import 'package:indicnode_task/features/weather/models/weather_info.dart';
 
 class WeatherCard extends StatelessWidget {
   const WeatherCard({
@@ -24,12 +24,18 @@ class WeatherCard extends StatelessWidget {
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
     final unitSymbol = useFahrenheit ? '°F' : '°C';
-    final currentTemp =
-        weather.formatTemp(weather.tempCelsius, useFahrenheit: useFahrenheit);
-    final high =
-        weather.formatTemp(weather.highCelsius, useFahrenheit: useFahrenheit);
-    final low =
-        weather.formatTemp(weather.lowCelsius, useFahrenheit: useFahrenheit);
+    final currentTemp = weather.formatTemp(
+      weather.tempCelsius,
+      useFahrenheit: useFahrenheit,
+    );
+    final high = weather.formatTemp(
+      weather.highCelsius,
+      useFahrenheit: useFahrenheit,
+    );
+    final low = weather.formatTemp(
+      weather.lowCelsius,
+      useFahrenheit: useFahrenheit,
+    );
 
     return ServiceCard(
       title: 'Weather',
@@ -102,7 +108,6 @@ class WeatherCard extends StatelessWidget {
             ],
           ),
           const SizedBox(height: AppSpacing.sm),
-          // Forecast highlights strip
           Container(
             padding: const EdgeInsets.symmetric(
               horizontal: AppSpacing.sm,

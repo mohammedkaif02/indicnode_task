@@ -1,9 +1,7 @@
 import 'package:flutter/material.dart';
+import 'package:indicnode_task/core/services/service_module.dart';
+import 'package:indicnode_task/core/theme/app_spacing.dart';
 
-import '../../../core/services/service_module.dart';
-import '../../../core/theme/app_spacing.dart';
-
-/// Dynamically built filter bar driven by registered [DashboardServiceModule]s.
 class CategoryFilterBar extends StatelessWidget {
   const CategoryFilterBar({
     super.key,
@@ -35,9 +33,8 @@ class CategoryFilterBar extends StatelessWidget {
               icon: module.icon,
               accentColor: module.accentColor,
               isSelected: selectedModuleId == module.id,
-              onTap: () => onSelect(
-                selectedModuleId == module.id ? null : module.id,
-              ),
+              onTap: () =>
+                  onSelect(selectedModuleId == module.id ? null : module.id),
             ),
             const SizedBox(width: AppSpacing.xs),
           ],
@@ -71,11 +68,7 @@ class _FilterPill extends StatelessWidget {
       selected: isSelected,
       showCheckmark: false,
       avatar: icon != null
-          ? Icon(
-              icon,
-              size: 16,
-              color: isSelected ? Colors.white : activeColor,
-            )
+          ? Icon(icon, size: 16, color: isSelected ? Colors.white : activeColor)
           : null,
       label: Text(label),
       labelStyle: theme.textTheme.labelMedium?.copyWith(

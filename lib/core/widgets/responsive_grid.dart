@@ -1,9 +1,6 @@
 import 'package:flutter/material.dart';
+import 'package:indicnode_task/core/theme/app_spacing.dart';
 
-import '../theme/app_spacing.dart';
-
-/// Responsive layout that stacks cards vertically on compact mobile screens
-/// and arranges them in a balanced 2-column grid on tablets and wide screens.
 class ResponsiveServiceGrid extends StatelessWidget {
   const ResponsiveServiceGrid({
     super.key,

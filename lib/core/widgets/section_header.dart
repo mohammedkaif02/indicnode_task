@@ -1,8 +1,6 @@
 import 'package:flutter/material.dart';
+import 'package:indicnode_task/core/theme/app_spacing.dart';
 
-import '../theme/app_spacing.dart';
-
-/// Consistent section header with optional trailing action.
 class SectionHeader extends StatelessWidget {
   const SectionHeader({
     super.key,

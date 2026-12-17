@@ -1,15 +1,9 @@
 import 'package:flutter/material.dart';
+import 'package:indicnode_task/core/services/service_module.dart';
+import 'package:indicnode_task/core/theme/app_spacing.dart';
 
-import '../../../core/services/service_module.dart';
-import '../../../core/theme/app_spacing.dart';
-
-/// Compact horizontal strip highlighting time-sensitive updates at the top
-/// of the dashboard for immediate situational awareness.
 class PrioritySpotlight extends StatelessWidget {
-  const PrioritySpotlight({
-    super.key,
-    required this.modules,
-  });
+  const PrioritySpotlight({super.key, required this.modules});
 
   final List<DashboardServiceModule> modules;
 
@@ -54,8 +48,9 @@ class PrioritySpotlight extends StatelessWidget {
                       color: module.accentColor.withValues(
                         alpha: isDark ? 0.18 : 0.10,
                       ),
-                      borderRadius:
-                          BorderRadius.circular(AppSpacing.radiusPill),
+                      borderRadius: BorderRadius.circular(
+                        AppSpacing.radiusPill,
+                      ),
                       border: Border.all(
                         color: module.accentColor.withValues(
                           alpha: isDark ? 0.42 : 0.28,
@@ -65,11 +60,7 @@ class PrioritySpotlight extends StatelessWidget {
                     child: Row(
                       mainAxisSize: MainAxisSize.min,
                       children: [
-                        Icon(
-                          module.icon,
-                          size: 16,
-                          color: module.accentColor,
-                        ),
+                        Icon(module.icon, size: 16, color: module.accentColor),
                         const SizedBox(width: AppSpacing.xs),
                         Text(
                           module.quickSummary,

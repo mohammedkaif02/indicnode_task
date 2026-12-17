@@ -1,13 +1,12 @@
 import 'package:flutter/material.dart';
-
-import '../../../core/services/service_registry.dart';
-import '../../../core/theme/app_spacing.dart';
-import '../../../core/widgets/responsive_grid.dart';
-import '../../../core/widgets/section_header.dart';
-import '../widgets/category_filter_bar.dart';
-import '../widgets/customize_services_sheet.dart';
-import '../widgets/dashboard_header.dart';
-import '../widgets/priority_spotlight.dart';
+import 'package:indicnode_task/core/services/service_registry.dart';
+import 'package:indicnode_task/core/theme/app_spacing.dart';
+import 'package:indicnode_task/core/widgets/responsive_grid.dart';
+import 'package:indicnode_task/core/widgets/section_header.dart';
+import 'package:indicnode_task/features/dashboard/widgets/category_filter_bar.dart';
+import 'package:indicnode_task/features/dashboard/widgets/customize_services_sheet.dart';
+import 'package:indicnode_task/features/dashboard/widgets/dashboard_header.dart';
+import 'package:indicnode_task/features/dashboard/widgets/priority_spotlight.dart';
 
 class DashboardScreen extends StatelessWidget {
   const DashboardScreen({

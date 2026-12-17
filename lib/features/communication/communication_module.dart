@@ -1,16 +1,14 @@
 import 'package:flutter/material.dart';
-
-import '../../../core/services/service_module.dart';
-import '../../../core/theme/app_colors.dart';
-import 'data/mock_communication_repository.dart';
-import 'models/communication_summary.dart';
-import 'widgets/communication_card.dart';
-import 'widgets/communication_detail_sheet.dart';
+import 'package:indicnode_task/core/services/service_module.dart';
+import 'package:indicnode_task/core/theme/app_colors.dart';
+import 'package:indicnode_task/features/communication/data/mock_communication_repository.dart';
+import 'package:indicnode_task/features/communication/models/communication_summary.dart';
+import 'package:indicnode_task/features/communication/widgets/communication_card.dart';
+import 'package:indicnode_task/features/communication/widgets/communication_detail_sheet.dart';
 
 class CommunicationModule extends DashboardServiceModule {
-  CommunicationModule({
-    MockCommunicationRepository? repository,
-  }) : _repository = repository ?? const MockCommunicationRepository() {
+  CommunicationModule({MockCommunicationRepository? repository})
+    : _repository = repository ?? const MockCommunicationRepository() {
     _summary = _repository.fetchSummary();
   }
 
@@ -35,9 +33,8 @@ class CommunicationModule extends DashboardServiceModule {
   Color get accentColor => AppColors.communicationAccent;
 
   @override
-  ServicePriority get priority => _summary.hasPriorityUnread
-      ? ServicePriority.normal
-      : ServicePriority.low;
+  ServicePriority get priority =>
+      _summary.hasPriorityUnread ? ServicePriority.normal : ServicePriority.low;
 
   @override
   bool get hasTimeSensitiveUpdate => false;
@@ -59,10 +56,10 @@ class CommunicationModule extends DashboardServiceModule {
 
     final isEmail = target.channel == MessageChannel.email;
     _summary = _summary.copyWith(
-      unreadEmails:
-          isEmail ? (_summary.unreadEmails - 1).clamp(0, 999) : null,
-      unreadMessages:
-          !isEmail ? (_summary.unreadMessages - 1).clamp(0, 999) : null,
+      unreadEmails: isEmail ? (_summary.unreadEmails - 1).clamp(0, 999) : null,
+      unreadMessages: !isEmail
+          ? (_summary.unreadMessages - 1).clamp(0, 999)
+          : null,
       items: updated,
     );
     notifyListeners();
@@ -97,11 +94,7 @@ class CommunicationModule extends DashboardServiceModule {
     showModalBottomSheet<void>(
       context: context,
       isScrollControlled: true,
-      builder: (_) => CommunicationDetailSheet(
-        summary: _summary,
-        onMarkItemRead: markItemRead,
-        onMarkAllRead: markAllRead,
-      ),
+      builder: (_) => CommunicationDetailSheet(module: this),
     );
   }
 }

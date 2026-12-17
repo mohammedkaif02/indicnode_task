@@ -1,16 +1,15 @@
 import 'package:flutter/material.dart';
+import 'package:indicnode_task/core/services/service_module.dart';
+import 'package:indicnode_task/core/theme/app_colors.dart';
 
-import '../../../core/services/service_module.dart';
-import '../../../core/theme/app_colors.dart';
 import 'data/mock_weather_repository.dart';
 import 'models/weather_info.dart';
 import 'widgets/weather_card.dart';
 import 'widgets/weather_detail_sheet.dart';
 
 class WeatherModule extends DashboardServiceModule {
-  WeatherModule({
-    MockWeatherRepository? repository,
-  }) : _repository = repository ?? const MockWeatherRepository() {
+  WeatherModule({MockWeatherRepository? repository})
+    : _repository = repository ?? const MockWeatherRepository() {
     _weather = _repository.fetchWeather();
   }
 
@@ -45,10 +44,14 @@ class WeatherModule extends DashboardServiceModule {
 
   @override
   String get quickSummary {
-    final temp =
-        _weather.formatTemp(_weather.tempCelsius, useFahrenheit: _useFahrenheit);
+    final temp = _weather.formatTemp(
+      _weather.tempCelsius,
+      useFahrenheit: _useFahrenheit,
+    );
     final unit = _useFahrenheit ? '°F' : '°C';
-    final alertText = _weather.alert != null ? ' • ${_weather.alert!.title}' : '';
+    final alertText = _weather.alert != null
+        ? ' • ${_weather.alert!.title}'
+        : '';
     return '$temp$unit ${_weather.conditionLabel}$alertText';
   }
 
@@ -79,11 +82,7 @@ class WeatherModule extends DashboardServiceModule {
     showModalBottomSheet<void>(
       context: context,
       isScrollControlled: true,
-      builder: (_) => WeatherDetailSheet(
-        weather: _weather,
-        useFahrenheit: _useFahrenheit,
-        onToggleUnit: toggleUnit,
-      ),
+      builder: (_) => WeatherDetailSheet(module: this),
     );
   }
 }

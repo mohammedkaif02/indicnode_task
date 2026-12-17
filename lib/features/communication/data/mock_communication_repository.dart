@@ -1,4 +1,4 @@
-import '../models/communication_summary.dart';
+import 'package:indicnode_task/features/communication/models/communication_summary.dart';
 
 class MockCommunicationRepository {
   const MockCommunicationRepository();
@@ -10,7 +10,7 @@ class MockCommunicationRepository {
       items: [
         InboxPreviewItem(
           id: 'msg-1',
-          sender: 'Elena Rostova',
+          sender: 'Hannah Lin',
           subject: 'Q4 Design Review Deck',
           preview: 'Updated the mobile home screen flows before 4 PM sync.',
           timestamp: '8m ago',

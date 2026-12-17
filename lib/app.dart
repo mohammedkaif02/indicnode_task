@@ -15,7 +15,6 @@ class UnifiedDashboardApp extends StatefulWidget {
     this.initialThemeMode = ThemeMode.system,
   });
 
-  /// Optional injected registry for testing or custom module configurations.
   final ServiceRegistry? registry;
   final ThemeMode initialThemeMode;
 
@@ -33,7 +32,8 @@ class _UnifiedDashboardAppState extends State<UnifiedDashboardApp> {
     super.initState();
     _themeMode = widget.initialThemeMode;
     _ownsRegistry = widget.registry == null;
-    _registry = widget.registry ??
+    _registry =
+        widget.registry ??
         ServiceRegistry(
           initialModules: [
             TransportationModule(),
@@ -54,7 +54,8 @@ class _UnifiedDashboardAppState extends State<UnifiedDashboardApp> {
 
   void _toggleTheme(BuildContext context) {
     final platformBrightness = MediaQuery.platformBrightnessOf(context);
-    final currentlyDark = _themeMode == ThemeMode.dark ||
+    final currentlyDark =
+        _themeMode == ThemeMode.dark ||
         (_themeMode == ThemeMode.system &&
             platformBrightness == Brightness.dark);
 

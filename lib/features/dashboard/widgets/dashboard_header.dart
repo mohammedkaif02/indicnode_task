@@ -1,6 +1,5 @@
 import 'package:flutter/material.dart';
-
-import '../../../core/theme/app_spacing.dart';
+import 'package:indicnode_task/core/theme/app_spacing.dart';
 
 class DashboardHeader extends StatelessWidget {
   const DashboardHeader({
@@ -32,10 +31,7 @@ class DashboardHeader extends StatelessWidget {
                 ),
               ),
               const SizedBox(height: 2),
-              Text(
-                _greeting(),
-                style: theme.textTheme.headlineMedium,
-              ),
+              Text(_greeting(), style: theme.textTheme.headlineMedium),
             ],
           ),
         ),

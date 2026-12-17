@@ -1,16 +1,9 @@
 import 'package:flutter/material.dart';
+import 'package:indicnode_task/core/theme/app_spacing.dart';
+import 'package:indicnode_task/features/music/models/music_playback.dart';
 
-import '../../../core/theme/app_spacing.dart';
-import '../models/music_playback.dart';
-
-/// Crisp procedural album artwork widget so cover art renders instantaneously
-/// and reliably offline at any display density.
 class AlbumArtwork extends StatelessWidget {
-  const AlbumArtwork({
-    super.key,
-    required this.track,
-    this.size = 56,
-  });
+  const AlbumArtwork({super.key, required this.track, this.size = 56});
 
   final MusicTrack track;
   final double size;

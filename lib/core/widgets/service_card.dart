@@ -1,11 +1,6 @@
 import 'package:flutter/material.dart';
+import 'package:indicnode_task/core/theme/app_spacing.dart';
 
-import '../theme/app_spacing.dart';
-
-/// Standardized card container for every service module on the dashboard.
-///
-/// Ensures consistent visual hierarchy, spacing, header layout, accessibility,
-/// and optional visual elevation for time-sensitive updates.
 class ServiceCard extends StatelessWidget {
   const ServiceCard({
     super.key,

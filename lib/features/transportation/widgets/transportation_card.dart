@@ -1,10 +1,10 @@
 import 'package:flutter/material.dart';
 
-import '../../../core/theme/app_colors.dart';
-import '../../../core/theme/app_spacing.dart';
-import '../../../core/widgets/service_card.dart';
-import '../../../core/widgets/status_badge.dart';
-import '../models/ride_update.dart';
+import 'package:indicnode_task/core/theme/app_colors.dart';
+import 'package:indicnode_task/core/theme/app_spacing.dart';
+import 'package:indicnode_task/core/widgets/service_card.dart';
+import 'package:indicnode_task/core/widgets/status_badge.dart';
+import 'package:indicnode_task/features/transportation/models/ride_update.dart';
 
 class TransportationCard extends StatelessWidget {
   const TransportationCard({
@@ -34,13 +34,12 @@ class TransportationCard extends StatelessWidget {
         label: ride.statusLabel,
         color: ride.isActive
             ? AppColors.transportationAccent
-            : AppColors.textMutedLight,
+            : theme.colorScheme.onSurfaceVariant,
         showLiveDot: ride.isActive,
       ),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          // Route summary
           Container(
             padding: const EdgeInsets.all(AppSpacing.sm),
             decoration: BoxDecoration(
@@ -64,7 +63,6 @@ class TransportationCard extends StatelessWidget {
             ),
           ),
           const SizedBox(height: AppSpacing.sm),
-          // Progress bar for active ride
           ClipRRect(
             borderRadius: BorderRadius.circular(AppSpacing.radiusPill),
             child: LinearProgressIndicator(
@@ -79,7 +77,6 @@ class TransportationCard extends StatelessWidget {
             ),
           ),
           const SizedBox(height: AppSpacing.sm),
-          // Driver & vehicle strip
           Row(
             children: [
               Expanded(
@@ -138,10 +135,7 @@ class _RouteRow extends StatelessWidget {
           decoration: BoxDecoration(color: dotColor, shape: BoxShape.circle),
         ),
         const SizedBox(width: AppSpacing.xs),
-        Text(
-          '$label:',
-          style: theme.textTheme.bodySmall,
-        ),
+        Text('$label:', style: theme.textTheme.bodySmall),
         const SizedBox(width: AppSpacing.xxs + 2),
         Expanded(
           child: Text(

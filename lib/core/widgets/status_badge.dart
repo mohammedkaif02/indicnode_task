@@ -1,9 +1,6 @@
 import 'package:flutter/material.dart';
+import 'package:indicnode_task/core/theme/app_spacing.dart';
 
-import '../theme/app_spacing.dart';
-
-/// Semantic status pill used across service cards to surface key states
-/// such as unread counts, live ETAs, weather alerts, or playback status.
 class StatusBadge extends StatelessWidget {
   const StatusBadge({
     super.key,
@@ -49,10 +46,8 @@ class StatusBadge extends StatelessWidget {
               label,
               maxLines: 1,
               overflow: TextOverflow.ellipsis,
-              style: Theme.of(context).textTheme.labelSmall?.copyWith(
-                    color: color,
-                    fontWeight: FontWeight.w700,
-                  ),
+              style: Theme.of(context).textTheme.labelSmall
+                  ?.copyWith(color: color, fontWeight: FontWeight.w700),
             ),
           ),
         ],
@@ -96,10 +91,7 @@ class _PulsingDotState extends State<_PulsingDot>
       child: Container(
         width: 7,
         height: 7,
-        decoration: BoxDecoration(
-          color: widget.color,
-          shape: BoxShape.circle,
-        ),
+        decoration: BoxDecoration(color: widget.color, shape: BoxShape.circle),
       ),
     );
   }

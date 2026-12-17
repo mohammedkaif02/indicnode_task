@@ -1,6 +1,5 @@
 import 'package:flutter/material.dart';
-
-import '../models/music_playback.dart';
+import 'package:indicnode_task/features/music/models/music_playback.dart';
 
 class MockMusicRepository {
   const MockMusicRepository();

@@ -1,11 +1,10 @@
 import 'package:flutter/material.dart';
-
-import '../../../core/theme/app_colors.dart';
-import '../../../core/theme/app_spacing.dart';
-import '../../../core/widgets/service_card.dart';
-import '../../../core/widgets/status_badge.dart';
-import '../models/music_playback.dart';
-import 'album_artwork.dart';
+import 'package:indicnode_task/core/theme/app_colors.dart';
+import 'package:indicnode_task/core/theme/app_spacing.dart';
+import 'package:indicnode_task/core/widgets/service_card.dart';
+import 'package:indicnode_task/core/widgets/status_badge.dart';
+import 'package:indicnode_task/features/music/models/music_playback.dart';
+import 'package:indicnode_task/features/music/widgets/album_artwork.dart';
 
 class MusicCard extends StatelessWidget {
   const MusicCard({
@@ -91,8 +90,9 @@ class MusicCard extends StatelessWidget {
               value: playback.progress,
               minHeight: 4,
               backgroundColor: AppColors.musicAccent.withValues(alpha: 0.16),
-              valueColor:
-                  const AlwaysStoppedAnimation<Color>(AppColors.musicAccent),
+              valueColor: const AlwaysStoppedAnimation<Color>(
+                AppColors.musicAccent,
+              ),
             ),
           ),
           const SizedBox(height: 6),
@@ -100,7 +100,10 @@ class MusicCard extends StatelessWidget {
             mainAxisAlignment: MainAxisAlignment.spaceBetween,
             children: [
               Text(playback.formattedElapsed, style: theme.textTheme.bodySmall),
-              Text(playback.formattedDuration, style: theme.textTheme.bodySmall),
+              Text(
+                playback.formattedDuration,
+                style: theme.textTheme.bodySmall,
+              ),
             ],
           ),
         ],
@@ -133,10 +136,7 @@ class _ControlButton extends StatelessWidget {
 }
 
 class _PlayPauseButton extends StatelessWidget {
-  const _PlayPauseButton({
-    required this.isPlaying,
-    required this.onPressed,
-  });
+  const _PlayPauseButton({required this.isPlaying, required this.onPressed});
 
   final bool isPlaying;
   final VoidCallback onPressed;

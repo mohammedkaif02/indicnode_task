@@ -1,4 +1,4 @@
-import '../models/weather_info.dart';
+import 'package:indicnode_task/features/weather/models/weather_info.dart';
 
 class MockWeatherRepository {
   const MockWeatherRepository();
@@ -17,8 +17,7 @@ class MockWeatherRepository {
       uvIndex: 4,
       alert: WeatherAlert(
         title: 'Wind Advisory',
-        description:
-            'Gusts up to 45 km/h expected along the bay and bridges this evening.',
+        description: 'Gusts up to 45 km/h expected along the bay and bridges this evening.',
         validUntil: '8:00 PM',
       ),
       hourlyForecast: [
