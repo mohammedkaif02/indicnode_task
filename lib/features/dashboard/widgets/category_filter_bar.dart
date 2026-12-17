@@ -16,10 +16,9 @@ class CategoryFilterBar extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return SizedBox(
-      height: 40,
-      child: ListView(
-        scrollDirection: Axis.horizontal,
+    return SingleChildScrollView(
+      scrollDirection: Axis.horizontal,
+      child: Row(
         children: [
           _FilterPill(
             label: 'All Services',
@@ -27,16 +26,17 @@ class CategoryFilterBar extends StatelessWidget {
             onTap: () => onSelect(null),
           ),
           const SizedBox(width: AppSpacing.xs),
-          for (final module in modules) ...[
+          for (int i = 0; i < modules.length; i++) ...[
             _FilterPill(
-              label: module.categoryLabel,
-              icon: module.icon,
-              accentColor: module.accentColor,
-              isSelected: selectedModuleId == module.id,
-              onTap: () =>
-                  onSelect(selectedModuleId == module.id ? null : module.id),
+              label: modules[i].categoryLabel,
+              icon: modules[i].icon,
+              accentColor: modules[i].accentColor,
+              isSelected: selectedModuleId == modules[i].id,
+              onTap: () => onSelect(
+                selectedModuleId == modules[i].id ? null : modules[i].id,
+              ),
             ),
-            const SizedBox(width: AppSpacing.xs),
+            if (i < modules.length - 1) const SizedBox(width: AppSpacing.xs),
           ],
         ],
       ),

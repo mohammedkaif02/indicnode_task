@@ -107,6 +107,15 @@ class TransportationCard extends StatelessWidget {
               ),
             ],
           ),
+          if (ride.recentTrips.isNotEmpty) ...[
+            const SizedBox(height: AppSpacing.xs),
+            Text(
+              'Last trip: ${ride.recentTrips.first.provider} to ${ride.recentTrips.first.destination} (${ride.recentTrips.first.statusLabel})',
+              style: theme.textTheme.bodySmall,
+              maxLines: 1,
+              overflow: TextOverflow.ellipsis,
+            ),
+          ],
         ],
       ),
     );

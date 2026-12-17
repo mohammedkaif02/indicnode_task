@@ -1,79 +1,36 @@
-# Unified Service Dashboard
+# indicnode_task
 
-A modern, responsive Flutter mobile application home screen that consolidates everyday services—**Transportation**, **Communication & Notifications**, **Weather**, and **Music & Entertainment**—into a single, scannable, extensible interface.
-
----
-
-## Design Approach & Information Architecture
-
-### 1. Visual Hierarchy & Prioritization
-- **Attention Now Spotlight**: Time-sensitive updates (such as an arriving Uber ride or an active Weather Advisory) are automatically surfaced in a compact horizontal strip at the top of the dashboard for immediate situational awareness.
-- **Priority-First Ordering**: Services with active or urgent states (`ServicePriority.high` / `critical`) are elevated above routine cards by default, while still allowing users to customize order and visibility.
-- **Progressive Disclosure**: Each dashboard card presents only high-signal metrics (ETA, unread count, current temperature + 4-slot forecast, active track + inline playback controls). Tapping any card opens a dedicated modal bottom sheet with full details and secondary actions.
-
-### 2. Visual Consistency & Accessibility
-- **Design System Tokens**: Centralized `AppColors`, `AppSpacing`, `AppTypography`, and `AppTheme` provide consistent light and dark themes with WCAG-conscious contrast.
-- **Reusable Components**: `ServiceCard`, `StatusBadge`, `SectionHeader`, and `ResponsiveServiceGrid` ensure uniform padding, radii, borders, and icon treatments across every service.
-- **Accessibility**: Semantic labels (`Semantics`), minimum touch targets, ellipsis overflow guards, and system-aware + manual Light/Dark mode toggling.
-
-### 3. Responsive Design
-- `ResponsiveServiceGrid` adapts automatically using `LayoutBuilder`:
-  - **Compact & Standard Phones (`< 640dp`)**: Single-column vertical feed with generous spacing.
-  - **Tablets & Foldables (`>= 640dp`)**: Balanced 2-column grid constrained to a `960dp` max reading width.
+A Flutter home screen dashboard that brings everyday updates from **Communication**, **Transportation**, **Weather**, and **Music & Entertainment** into one calm, scannable interface.
 
 ---
 
-## Extensible Architecture
+## Design Approach
 
-The dashboard is built around a **Service Module Registry** pattern so new service categories (e.g., Calendar, Smart Home, Health, Finance) can be added without modifying the dashboard layout:
+Most mobile dashboards become noisy when four unrelated services compete for equal attention on a small screen. My goal was to make the home screen answer *"What do I need to know right now?"* in the first two seconds, while keeping deeper controls one tap away.
 
-```
-lib/
-├── app.dart                                  # App root, theme state, ServiceRegistry wiring
-├── main.dart                                 # Entry point
-├── core/
-│   ├── services/
-│   │   ├── service_module.dart               # Abstract DashboardServiceModule contract
-│   │   └── service_registry.dart             # Central registry, filtering, ordering, visibility
-│   ├── theme/
-│   │   ├── app_colors.dart                   # Light/dark & category accent tokens
-│   │   ├── app_spacing.dart                  # Spacing, radii & breakpoints
-│   │   ├── app_typography.dart               # Type scale
-│   │   └── app_theme.dart                    # Material 3 light/dark ThemeData
-│   └── widgets/
-│       ├── responsive_grid.dart              # 1-col mobile / 2-col tablet layout
-│       ├── section_header.dart               # Section title & action header
-│       ├── service_card.dart                 # Unified card container
-│       └── status_badge.dart                 # Semantic status pill with live dot
-└── features/
-    ├── dashboard/                            # Dashboard screen, header, spotlight, filters, customize sheet
-    ├── transportation/                       # Ride-sharing module (Uber/Lyft), route, driver, trip history
-    ├── communication/                        # Inbox/notifications module, unread counts, mark-read actions
-    ├── weather/                              # Current conditions, Wind Advisory, °C/°F toggle, forecast
-    └── music/                                # Now playing, procedural album art, playback controls & queue
-```
-
-### Adding a New Service Category
-1. Implement `DashboardServiceModule` in `lib/features/<new_service>/`.
-2. Register the module instance in `ServiceRegistry(initialModules: [...])` inside `lib/app.dart`.
-3. The dashboard grid, `CategoryFilterBar`, `PrioritySpotlight`, and `CustomizeServicesSheet` automatically discover and render it.
+- **Clear Information Hierarchy**: Time-sensitive events—like an arriving ride or an active weather advisory—surface automatically in the **Attention Now** strip at the top and take priority in the main feed. Routine updates sit calmly below.
+- **Calm, Uncluttered Cards**: Each card shows only the essentials (ETA and pickup/dropoff for rides, unread totals and two recent previews for inbox/messages, current temperature with a compact forecast strip for weather, and inline playback controls for music). Secondary information like trip history, full inbox items, hourly metrics, and the music queue live inside modal bottom sheets.
+- **Visual Consistency & Accessibility**: Shared spacing, typography, and light/dark color tokens keep all four services cohesive. Distinct accent colors help users recognize each service at a glance, while status pills, generous tap targets, semantic labels, and flexible layouts hold up across different screen sizes and larger system font scales.
+- **Responsive Layout**: On standard phones, services stack in a single scrollable column. On tablets and wider screens (`>= 640dp`), the layout shifts cleanly into a balanced two-column grid capped at a comfortable reading width.
 
 ---
 
-## Verification & Running Locally
+## Key Implementation Decisions
+
+- **Extensible Service Registry (`DashboardServiceModule` + `ServiceRegistry`)**: Rather than hardcoding four cards inside the dashboard screen, each service implements a common `DashboardServiceModule` contract and registers with `ServiceRegistry`. The dashboard header, **Attention Now** strip, category filter bar, and **Customize Dashboard** sheet are all driven dynamically by that registry. Introducing a fifth category later (such as Calendar, Smart Home, or Fitness) only requires creating a new module and registering it—no layout rewrite needed.
+- **Feature-First Structure with Shared UI Primitives**: Reusable widgets (`ServiceCard`, `StatusBadge`, `DashboardBottomSheet`, `SectionHeader`, `ResponsiveServiceGrid`) live under `lib/core/`, while each service keeps its own models, mock repository, card, and detail sheet inside `lib/features/<service>/`.
+- **Lightweight State Management with Live Sheet Reactivity**: Built on Flutter's native `ChangeNotifier` and `ListenableBuilder` to avoid unnecessary package overhead. Detail bottom sheets listen directly to their module, so actions like marking messages as read, toggling `°C`/`°F`, advancing ride status, or skipping tracks update both the open sheet and the dashboard card immediately.
+- **Self-Contained Mock Data & Procedural Artwork**: All services run on clean mock repositories without external API dependencies, and the music player renders vector-styled gradient album art (`AlbumArtwork`) so the app works reliably offline and at any display density.
+
+---
+
+## Running & Verifying
 
 ```bash
-# Run static analysis
+flutter pub get
 flutter analyze
-
-# Run widget & architecture tests
 flutter test
-
-# Run on connected device/emulator
 flutter run
 ```
 
-### Screenshots
-Captured on Android Emulator (`emulator-5554`):
-- `screenshots/dashboard_top.png`
-- `screenshots/dashboard_bottom.png`
+Screenshots captured on the Android emulator are included in `screenshots/dashboard_top.png` and `screenshots/dashboard_bottom.png`.

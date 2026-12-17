@@ -115,56 +115,65 @@ class _CardHeader extends StatelessWidget {
     final theme = Theme.of(context);
     final isDark = theme.brightness == Brightness.dark;
 
-    return Row(
-      children: [
-        Container(
-          width: 38,
-          height: 38,
-          decoration: BoxDecoration(
-            color: accentColor.withValues(alpha: isDark ? 0.18 : 0.11),
-            borderRadius: BorderRadius.circular(AppSpacing.radiusSm),
-          ),
-          child: Icon(icon, size: 20, color: accentColor),
-        ),
-        const SizedBox(width: AppSpacing.sm),
-        Expanded(
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              Text(
-                title,
-                style: theme.textTheme.titleMedium,
-                maxLines: 1,
-                overflow: TextOverflow.ellipsis,
+    return LayoutBuilder(
+      builder: (context, constraints) {
+        final maxBadgeWidth = (constraints.maxWidth * 0.44).clamp(72.0, 168.0);
+
+        return Row(
+          children: [
+            Container(
+              width: 38,
+              height: 38,
+              decoration: BoxDecoration(
+                color: accentColor.withValues(alpha: isDark ? 0.18 : 0.11),
+                borderRadius: BorderRadius.circular(AppSpacing.radiusSm),
               ),
-              if (subtitle != null) ...[
-                const SizedBox(height: 1),
-                Text(
-                  subtitle!,
-                  style: theme.textTheme.bodySmall,
-                  maxLines: 1,
-                  overflow: TextOverflow.ellipsis,
-                ),
-              ],
+              child: Icon(icon, size: 20, color: accentColor),
+            ),
+            const SizedBox(width: AppSpacing.sm),
+            Expanded(
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Text(
+                    title,
+                    style: theme.textTheme.titleMedium,
+                    maxLines: 1,
+                    overflow: TextOverflow.ellipsis,
+                  ),
+                  if (subtitle != null) ...[
+                    const SizedBox(height: 1),
+                    Text(
+                      subtitle!,
+                      style: theme.textTheme.bodySmall,
+                      maxLines: 1,
+                      overflow: TextOverflow.ellipsis,
+                    ),
+                  ],
+                ],
+              ),
+            ),
+            if (badge != null) ...[
+              const SizedBox(width: AppSpacing.xs),
+              ConstrainedBox(
+                constraints: BoxConstraints(maxWidth: maxBadgeWidth),
+                child: badge!,
+              ),
             ],
-          ),
-        ),
-        if (badge != null) ...[
-          const SizedBox(width: AppSpacing.xs),
-          Flexible(flex: 0, child: badge!),
-        ],
-        if (trailing != null) ...[
-          const SizedBox(width: AppSpacing.xs),
-          trailing!,
-        ] else if (hasTap) ...[
-          const SizedBox(width: AppSpacing.xxs),
-          Icon(
-            Icons.chevron_right_rounded,
-            size: 20,
-            color: theme.textTheme.bodySmall?.color,
-          ),
-        ],
-      ],
+            if (trailing != null) ...[
+              const SizedBox(width: AppSpacing.xs),
+              trailing!,
+            ] else if (hasTap) ...[
+              const SizedBox(width: AppSpacing.xxs),
+              Icon(
+                Icons.chevron_right_rounded,
+                size: 20,
+                color: theme.textTheme.bodySmall?.color,
+              ),
+            ],
+          ],
+        );
+      },
     );
   }
 }

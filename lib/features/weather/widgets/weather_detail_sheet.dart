@@ -1,15 +1,11 @@
 import 'package:flutter/material.dart';
-
-import '../../../core/theme/app_colors.dart';
-import '../../../core/theme/app_spacing.dart';
-import '../../../core/widgets/dashboard_bottom_sheet.dart';
-import '../weather_module.dart';
+import 'package:indicnode_task/core/theme/app_colors.dart';
+import 'package:indicnode_task/core/theme/app_spacing.dart';
+import 'package:indicnode_task/core/widgets/dashboard_bottom_sheet.dart';
+import 'package:indicnode_task/features/weather/weather_module.dart';
 
 class WeatherDetailSheet extends StatelessWidget {
-  const WeatherDetailSheet({
-    super.key,
-    required this.module,
-  });
+  const WeatherDetailSheet({super.key, required this.module});
 
   final WeatherModule module;
 
@@ -44,8 +40,10 @@ class WeatherDetailSheet extends StatelessWidget {
                       child: Column(
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
-                          Text(weather.location,
-                              style: theme.textTheme.titleLarge),
+                          Text(
+                            weather.location,
+                            style: theme.textTheme.titleLarge,
+                          ),
                           Text(
                             '${weather.conditionLabel} • Feels like $feels$unitSymbol',
                             style: theme.textTheme.bodyMedium,
@@ -53,8 +51,10 @@ class WeatherDetailSheet extends StatelessWidget {
                         ],
                       ),
                     ),
-                    Text('$temp$unitSymbol',
-                        style: theme.textTheme.headlineMedium),
+                    Text(
+                      '$temp$unitSymbol',
+                      style: theme.textTheme.headlineMedium,
+                    ),
                   ],
                 ),
                 if (weather.alert != null) ...[
@@ -105,10 +105,7 @@ class WeatherDetailSheet extends StatelessWidget {
                       value: '${weather.humidityPercent}%',
                     ),
                     const SizedBox(width: AppSpacing.sm),
-                    _MetricBox(
-                      label: 'Wind',
-                      value: '${weather.windKmh} km/h',
-                    ),
+                    _MetricBox(label: 'Wind', value: '${weather.windKmh} km/h'),
                     const SizedBox(width: AppSpacing.sm),
                     _MetricBox(
                       label: 'UV Index',

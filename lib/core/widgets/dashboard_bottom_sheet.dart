@@ -1,14 +1,8 @@
 import 'package:flutter/material.dart';
+import 'package:indicnode_task/core/theme/app_spacing.dart';
 
-import '../theme/app_spacing.dart';
-
-/// Shared modal bottom sheet chrome with a drag handle, safe-area padding,
-/// and bounded height for consistent presentation across all service details.
 class DashboardBottomSheet extends StatelessWidget {
-  const DashboardBottomSheet({
-    super.key,
-    required this.child,
-  });
+  const DashboardBottomSheet({super.key, required this.child});
 
   final Widget child;
 

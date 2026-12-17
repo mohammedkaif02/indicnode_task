@@ -25,58 +25,71 @@ class PrioritySpotlight extends StatelessWidget {
           ),
         ),
         const SizedBox(height: AppSpacing.xs),
-        SizedBox(
-          height: 44,
-          child: ListView.separated(
-            scrollDirection: Axis.horizontal,
-            itemCount: modules.length,
-            separatorBuilder: (_, _) => const SizedBox(width: AppSpacing.xs),
-            itemBuilder: (context, index) {
-              final module = modules[index];
-              return Semantics(
-                button: true,
-                label: '${module.title}: ${module.quickSummary}',
-                child: InkWell(
-                  onTap: () => module.openDetails(context),
-                  borderRadius: BorderRadius.circular(AppSpacing.radiusPill),
-                  child: Container(
-                    padding: const EdgeInsets.symmetric(
-                      horizontal: AppSpacing.sm,
-                      vertical: AppSpacing.xs,
-                    ),
-                    decoration: BoxDecoration(
-                      color: module.accentColor.withValues(
-                        alpha: isDark ? 0.18 : 0.10,
-                      ),
-                      borderRadius: BorderRadius.circular(
-                        AppSpacing.radiusPill,
-                      ),
-                      border: Border.all(
-                        color: module.accentColor.withValues(
-                          alpha: isDark ? 0.42 : 0.28,
-                        ),
-                      ),
-                    ),
-                    child: Row(
-                      mainAxisSize: MainAxisSize.min,
-                      children: [
-                        Icon(module.icon, size: 16, color: module.accentColor),
-                        const SizedBox(width: AppSpacing.xs),
-                        Text(
-                          module.quickSummary,
-                          style: theme.textTheme.labelMedium?.copyWith(
-                            color: theme.colorScheme.onSurface,
-                          ),
-                        ),
-                      ],
-                    ),
-                  ),
+        SingleChildScrollView(
+          scrollDirection: Axis.horizontal,
+          child: Row(
+            children: [
+              for (int i = 0; i < modules.length; i++) ...[
+                _SpotlightChip(
+                  module: modules[i],
+                  isDark: isDark,
                 ),
-              );
-            },
+                if (i < modules.length - 1) const SizedBox(width: AppSpacing.xs),
+              ],
+            ],
           ),
         ),
       ],
+    );
+  }
+}
+
+class _SpotlightChip extends StatelessWidget {
+  const _SpotlightChip({
+    required this.module,
+    required this.isDark,
+  });
+
+  final DashboardServiceModule module;
+  final bool isDark;
+
+  @override
+  Widget build(BuildContext context) {
+    final theme = Theme.of(context);
+
+    return Semantics(
+      button: true,
+      label: '${module.title}: ${module.quickSummary}',
+      child: InkWell(
+        onTap: () => module.openDetails(context),
+        borderRadius: BorderRadius.circular(AppSpacing.radiusPill),
+        child: Container(
+          padding: const EdgeInsets.symmetric(
+            horizontal: AppSpacing.sm,
+            vertical: AppSpacing.xs + 2,
+          ),
+          decoration: BoxDecoration(
+            color: module.accentColor.withValues(alpha: isDark ? 0.18 : 0.10),
+            borderRadius: BorderRadius.circular(AppSpacing.radiusPill),
+            border: Border.all(
+              color: module.accentColor.withValues(alpha: isDark ? 0.42 : 0.28),
+            ),
+          ),
+          child: Row(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              Icon(module.icon, size: 16, color: module.accentColor),
+              const SizedBox(width: AppSpacing.xs),
+              Text(
+                module.quickSummary,
+                style: theme.textTheme.labelMedium?.copyWith(
+                  color: theme.colorScheme.onSurface,
+                ),
+              ),
+            ],
+          ),
+        ),
+      ),
     );
   }
 }

@@ -1,16 +1,10 @@
 import 'package:flutter/material.dart';
+import 'package:indicnode_task/core/services/service_registry.dart';
+import 'package:indicnode_task/core/theme/app_spacing.dart';
+import 'package:indicnode_task/core/widgets/dashboard_bottom_sheet.dart';
 
-import '../../../core/services/service_registry.dart';
-import '../../../core/theme/app_spacing.dart';
-import '../../../core/widgets/dashboard_bottom_sheet.dart';
-
-/// Allows users to toggle service visibility, reorder cards, and control
-/// automatic prioritization of time-sensitive updates.
 class CustomizeServicesSheet extends StatelessWidget {
-  const CustomizeServicesSheet({
-    super.key,
-    required this.registry,
-  });
+  const CustomizeServicesSheet({super.key, required this.registry});
 
   final ServiceRegistry registry;
 

@@ -136,6 +136,17 @@ void main() {
     await tester.pumpWidget(const UnifiedDashboardApp());
     await tester.pump(const Duration(milliseconds: 100));
     expect(tester.takeException(), isNull);
+
+    // Compact viewport with 1.4x accessibility text scaling
+    tester.view.physicalSize = const Size(360, 780);
+    await tester.pumpWidget(
+      const MediaQuery(
+        data: MediaQueryData(textScaler: TextScaler.linear(1.4)),
+        child: UnifiedDashboardApp(),
+      ),
+    );
+    await tester.pump(const Duration(milliseconds: 100));
+    expect(tester.takeException(), isNull);
   });
 
   testWidgets('New service modules plug into ServiceRegistry without redesign',

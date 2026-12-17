@@ -29,7 +29,6 @@ class ResponsiveServiceGrid extends StatelessWidget {
           );
         }
 
-        // Two-column staggered-friendly layout using paired rows
         final rows = <Widget>[];
         for (int i = 0; i < children.length; i += 2) {
           final first = children[i];

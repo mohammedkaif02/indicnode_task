@@ -84,23 +84,33 @@ class WeatherCard extends StatelessWidget {
                 ),
               ),
               Semantics(
-                label: 'Toggle temperature unit',
+                label:
+                    'Switch temperature unit, currently ${useFahrenheit ? "Fahrenheit" : "Celsius"}',
                 button: true,
                 child: InkWell(
                   onTap: onToggleUnit,
                   borderRadius: BorderRadius.circular(AppSpacing.radiusSm),
-                  child: Container(
-                    padding: const EdgeInsets.symmetric(
-                      horizontal: AppSpacing.xs,
-                      vertical: 6,
+                  child: ConstrainedBox(
+                    constraints: const BoxConstraints(
+                      minWidth: 44,
+                      minHeight: 44,
                     ),
-                    decoration: BoxDecoration(
-                      color: theme.colorScheme.surfaceContainerHighest,
-                      borderRadius: BorderRadius.circular(AppSpacing.radiusSm),
-                    ),
-                    child: Text(
-                      useFahrenheit ? '°F' : '°C',
-                      style: theme.textTheme.labelMedium,
+                    child: Center(
+                      child: Container(
+                        padding: const EdgeInsets.symmetric(
+                          horizontal: AppSpacing.xs,
+                          vertical: 6,
+                        ),
+                        decoration: BoxDecoration(
+                          color: theme.colorScheme.surfaceContainerHighest,
+                          borderRadius:
+                              BorderRadius.circular(AppSpacing.radiusSm),
+                        ),
+                        child: Text(
+                          useFahrenheit ? '°F' : '°C',
+                          style: theme.textTheme.labelMedium,
+                        ),
+                      ),
                     ),
                   ),
                 ),

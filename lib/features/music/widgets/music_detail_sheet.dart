@@ -1,16 +1,12 @@
 import 'package:flutter/material.dart';
-
-import '../../../core/theme/app_colors.dart';
-import '../../../core/theme/app_spacing.dart';
-import '../../../core/widgets/dashboard_bottom_sheet.dart';
-import '../music_module.dart';
-import 'album_artwork.dart';
+import 'package:indicnode_task/core/theme/app_colors.dart';
+import 'package:indicnode_task/core/theme/app_spacing.dart';
+import 'package:indicnode_task/core/widgets/dashboard_bottom_sheet.dart';
+import 'package:indicnode_task/features/music/music_module.dart';
+import 'package:indicnode_task/features/music/widgets/album_artwork.dart';
 
 class MusicDetailSheet extends StatelessWidget {
-  const MusicDetailSheet({
-    super.key,
-    required this.module,
-  });
+  const MusicDetailSheet({super.key, required this.module});
 
   final MusicModule module;
 
@@ -53,8 +49,9 @@ class MusicDetailSheet extends StatelessWidget {
                   child: LinearProgressIndicator(
                     value: playback.progress,
                     minHeight: 5,
-                    backgroundColor:
-                        AppColors.musicAccent.withValues(alpha: 0.16),
+                    backgroundColor: AppColors.musicAccent.withValues(
+                      alpha: 0.16,
+                    ),
                     valueColor: const AlwaysStoppedAnimation<Color>(
                       AppColors.musicAccent,
                     ),
@@ -64,10 +61,14 @@ class MusicDetailSheet extends StatelessWidget {
                 Row(
                   mainAxisAlignment: MainAxisAlignment.spaceBetween,
                   children: [
-                    Text(playback.formattedElapsed,
-                        style: theme.textTheme.bodySmall),
-                    Text(playback.formattedDuration,
-                        style: theme.textTheme.bodySmall),
+                    Text(
+                      playback.formattedElapsed,
+                      style: theme.textTheme.bodySmall,
+                    ),
+                    Text(
+                      playback.formattedDuration,
+                      style: theme.textTheme.bodySmall,
+                    ),
                   ],
                 ),
                 const SizedBox(height: AppSpacing.sm),

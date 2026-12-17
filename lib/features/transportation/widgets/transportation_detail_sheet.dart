@@ -1,16 +1,12 @@
 import 'package:flutter/material.dart';
-
-import '../../../core/theme/app_colors.dart';
-import '../../../core/theme/app_spacing.dart';
-import '../../../core/widgets/dashboard_bottom_sheet.dart';
-import '../../../core/widgets/status_badge.dart';
-import '../transportation_module.dart';
+import 'package:indicnode_task/core/theme/app_colors.dart';
+import 'package:indicnode_task/core/theme/app_spacing.dart';
+import 'package:indicnode_task/core/widgets/dashboard_bottom_sheet.dart';
+import 'package:indicnode_task/core/widgets/status_badge.dart';
+import 'package:indicnode_task/features/transportation/transportation_module.dart';
 
 class TransportationDetailSheet extends StatelessWidget {
-  const TransportationDetailSheet({
-    super.key,
-    required this.module,
-  });
+  const TransportationDetailSheet({super.key, required this.module});
 
   final TransportationModule module;
 
@@ -64,8 +60,10 @@ class TransportationDetailSheet extends StatelessWidget {
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
-                      Text('Driver & Vehicle',
-                          style: theme.textTheme.labelMedium),
+                      Text(
+                        'Driver & Vehicle',
+                        style: theme.textTheme.labelMedium,
+                      ),
                       const SizedBox(height: AppSpacing.xs),
                       Text(
                         '${ride.driverName} • ★ ${ride.driverRating.toStringAsFixed(2)}',
@@ -77,11 +75,15 @@ class TransportationDetailSheet extends StatelessWidget {
                         style: theme.textTheme.bodyMedium,
                       ),
                       const Divider(height: AppSpacing.lg),
-                      Text('Pickup: ${ride.pickupAddress}',
-                          style: theme.textTheme.bodyMedium),
+                      Text(
+                        'Pickup: ${ride.pickupAddress}',
+                        style: theme.textTheme.bodyMedium,
+                      ),
                       const SizedBox(height: 4),
-                      Text('Dropoff: ${ride.dropoffAddress}',
-                          style: theme.textTheme.bodyMedium),
+                      Text(
+                        'Dropoff: ${ride.dropoffAddress}',
+                        style: theme.textTheme.bodyMedium,
+                      ),
                     ],
                   ),
                 ),
@@ -94,12 +96,14 @@ class TransportationDetailSheet extends StatelessWidget {
                           Navigator.pop(context);
                           ScaffoldMessenger.of(context).showSnackBar(
                             const SnackBar(
-                              content:
-                                  Text('Live ETA link copied for sharing'),
+                              content: Text('Live ETA link copied for sharing'),
                             ),
                           );
                         },
-                        icon: const Icon(Icons.share_location_rounded, size: 18),
+                        icon: const Icon(
+                          Icons.share_location_rounded,
+                          size: 18,
+                        ),
                         label: const Text('Share ETA'),
                       ),
                     ),
@@ -124,8 +128,10 @@ class TransportationDetailSheet extends StatelessWidget {
                     contentPadding: EdgeInsets.zero,
                     dense: true,
                     leading: const Icon(Icons.history_rounded, size: 20),
-                    title: Text(trip.destination,
-                        style: theme.textTheme.titleSmall),
+                    title: Text(
+                      trip.destination,
+                      style: theme.textTheme.titleSmall,
+                    ),
                     subtitle: Text('${trip.provider} • ${trip.dateLabel}'),
                     trailing: Text(
                       trip.fare,

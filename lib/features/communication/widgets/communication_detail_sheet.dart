@@ -1,17 +1,13 @@
 import 'package:flutter/material.dart';
-
-import '../../../core/theme/app_colors.dart';
-import '../../../core/theme/app_spacing.dart';
-import '../../../core/widgets/dashboard_bottom_sheet.dart';
-import '../../../core/widgets/status_badge.dart';
-import '../communication_module.dart';
-import '../models/communication_summary.dart';
+import 'package:indicnode_task/core/theme/app_colors.dart';
+import 'package:indicnode_task/core/theme/app_spacing.dart';
+import 'package:indicnode_task/core/widgets/dashboard_bottom_sheet.dart';
+import 'package:indicnode_task/core/widgets/status_badge.dart';
+import 'package:indicnode_task/features/communication/communication_module.dart';
+import 'package:indicnode_task/features/communication/models/communication_summary.dart';
 
 class CommunicationDetailSheet extends StatelessWidget {
-  const CommunicationDetailSheet({
-    super.key,
-    required this.module,
-  });
+  const CommunicationDetailSheet({super.key, required this.module});
 
   final CommunicationModule module;
 
@@ -63,8 +59,9 @@ class CommunicationDetailSheet extends StatelessWidget {
                   itemBuilder: (context, index) {
                     final item = summary.items[index];
                     return ListTile(
-                      contentPadding:
-                          const EdgeInsets.symmetric(vertical: AppSpacing.xxs),
+                      contentPadding: const EdgeInsets.symmetric(
+                        vertical: AppSpacing.xxs,
+                      ),
                       onTap: item.isUnread
                           ? () => module.markItemRead(item.id)
                           : null,
@@ -100,7 +97,10 @@ class CommunicationDetailSheet extends StatelessWidget {
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
                           const SizedBox(height: 2),
-                          Text(item.subject, style: theme.textTheme.labelMedium),
+                          Text(
+                            item.subject,
+                            style: theme.textTheme.labelMedium,
+                          ),
                           Text(
                             item.preview,
                             maxLines: 2,

@@ -1,6 +1,5 @@
 import 'package:flutter/material.dart';
-
-import 'app.dart';
+import 'package:indicnode_task/app.dart';
 
 void main() {
   runApp(const UnifiedDashboardApp());

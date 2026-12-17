@@ -1,4 +1,4 @@
-import '../models/ride_update.dart';
+import 'package:indicnode_task/features/transportation/models/ride_update.dart';
 
 class MockTransportationRepository {
   const MockTransportationRepository();
@@ -19,7 +19,7 @@ class MockTransportationRepository {
       progress: 0.72,
       recentTrips: [
         RecentTrip(
-          provider: 'Lyft',
+          provider: 'Rapido',
           destination: 'Ferry Building Marketplace',
           dateLabel: 'Yesterday, 6:15 PM',
           fare: '₹1600',
